@@ -46,6 +46,10 @@ page2video/
 
 `public/engine/` 是 [huashu-art-motion](https://github.com/) skill 的参数化片段引擎拷贝（语法文件 `clips/*.js` 原样未改），`clips/x_title.js` 是本项目的片头扩展。字体均为开源授权（见 `public/engine/lib/fonts/LICENSES.md`，思源黑体/霞鹜文楷 OFL 1.1 等）。若你已安装 huashu-art-motion，可删除本目录改为引用，减小体积。
 
+## 友情链接
+
+[![LINUXDO](https://img.shields.io/badge/%E7%A4%BE%E5%8C%BA-LINUXDO-0086c9?style=for-the-badge&labelColor=555555)](https://linux.do)
+
 ## License
 
 MIT（见 LICENSE）。字体与引擎各自遵循其上游授权。
