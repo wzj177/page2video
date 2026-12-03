@@ -1,0 +1,9 @@
+/* app.css — 本集自己的全局补充（不改 base.css / tokens.css 这两份技能设计系统）。
+   .boot-state：引擎和字体还在加载时的空场，和纸面同色，录制脚本会等它过去。 */
+.boot-state {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--accent);
+}

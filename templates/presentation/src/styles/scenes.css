@@ -1,0 +1,288 @@
+:root {
+  /* base.css 的间距刻度没有 6 档，这里补一个给卡片内外的中等间距用 */
+  --space-6: 32px;
+}
+
+/* scenes.css — React 手写场景的共用样式（推广结束卡 / 配置覆盖 / 领取制 / 下一期与致谢）。
+   配色和字体家族沿用 paper-press 的令牌；黑体 PuHui-* 由引擎启动时用 FontFace 载入，
+   这里的场景只在引擎就绪后才挂载，所以可以直接用。 */
+
+.sc {
+  position: absolute;
+  inset: 0;
+  padding: var(--stage-pad-y) var(--stage-pad-x);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+.sc-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.sc-title {
+  margin: var(--space-4) 0 0;
+  font-family: "PuHui-Black", var(--font-display-cn);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sc-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.sans  { font-family: "PuHui-Bold", var(--font-display-cn); }
+.sans-b{ font-family: "PuHui-Black", var(--font-display-cn); }
+.sans-m{ font-family: "PuHui-Medium", var(--font-display-cn); }
+
+/* 出场：上浮 / 弹出 / 划掉。靠 .on 触发，delay 由调用方给 */
+.rv, .pop, .drop {
+  transition-delay: var(--d, 0ms);
+}
+.rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.45s var(--ease-quart), transform 0.7s var(--ease-expo);
+}
+.rv.on { opacity: 1; transform: none; }
+.pop {
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.22s ease-out, transform 0.5s var(--ease-overshoot);
+}
+.pop.on { opacity: 1; transform: scale(1); }
+.drop {
+  opacity: 0;
+  transform: translateY(-22px);
+  transition: opacity 0.3s ease-out, transform 0.45s var(--ease-overshoot);
+}
+.drop.on { opacity: 1; transform: none; }
+
+/* 纸面卡片 */
+.sc-card {
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--card-shadow);
+}
+
+/* ── 推广结束卡 ─────────────────────────────────────────── */
+.sp-wrap { align-items: center; justify-content: center; text-align: center; }
+.sp-tag {
+  position: absolute;
+  top: var(--stage-pad-y);
+  right: var(--stage-pad-x);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.3em;
+  color: var(--text-mute);
+  border: 1.5px solid var(--rule);
+  padding: 6px 12px 6px 16px;
+}
+.sp-brand { display: flex; align-items: center; gap: 28px; }
+.sp-brand img { width: 150px; height: 150px; display: block; }
+.sp-name { font-size: 124px; line-height: 1; letter-spacing: -0.01em; }
+.sp-url {
+  margin-top: var(--space-6);
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 60px;
+  padding: 18px 46px;
+  background: var(--text);
+  color: var(--surface);
+  border-radius: var(--r-sm);
+}
+.sp-cta {
+  margin-top: var(--space-6);
+  font-size: 92px;
+  line-height: 1.1;
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+.sp-cta::after {
+  content: "";
+  position: absolute;
+  left: -4px; right: -4px; bottom: 2px;
+  height: 14px;
+  background: var(--accent);
+  opacity: 0.22;
+  border-radius: 4px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-expo) 0.25s;
+}
+.sp-cta.on::after { transform: scaleX(1); }
+.sp-note { margin-top: var(--space-4); font-size: 40px; color: var(--text-2); }
+.sp-fine {
+  position: absolute;
+  bottom: var(--stage-pad-y);
+  left: 0; right: 0;
+  text-align: center;
+  font-family: "PuHui-Medium", var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 配置覆盖：整条替换把字段刷没了 ─────────────────────── */
+.pw-body { flex: 1; display: flex; gap: 80px; margin-top: var(--space-6); min-height: 0; }
+.pw-layers { width: 760px; display: flex; flex-direction: column; gap: 0; }
+.pw-layer {
+  padding: 20px 30px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+}
+.pw-layer.hot {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translateX(10px);
+}
+.pw-layer-name { font-size: 36px; }
+.pw-layer-who { font-family: "PuHui-Medium", var(--font-display-cn); font-size: 23px; color: var(--text-mute); margin-top: 4px; }
+.pw-keys { display: flex; gap: 12px; flex-wrap: wrap; }
+.pw-key {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  padding: 9px 20px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  border: 1.5px solid var(--rule);
+  transition: background 0.35s, border-color 0.35s, color 0.35s, transform 0.35s;
+}
+.pw-key.mark { background: #ffe08a; border-color: #e0b93a; transform: translateY(-3px); }
+.pw-arrow { height: 44px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 30px; }
+.pw-res { flex: 1; padding: 36px 44px; align-self: flex-start; position: relative; }
+.pw-res-head { font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.14em; color: var(--text-mute); margin-bottom: 26px; }
+.pw-row { display: flex; align-items: center; gap: 22px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.pw-row-name { font-family: var(--font-mono); font-size: 42px; width: 340px; }
+.pw-row-val {
+  font-family: "PuHui-Medium", var(--font-display-cn);
+  font-size: 32px; color: var(--text-2);
+  transition: opacity 0.45s, transform 0.45s;
+}
+.pw-row.gone .pw-row-val { opacity: 0; transform: translateX(16px); }
+.pw-row.gone .pw-row-name { color: var(--text-faint); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.pw-row-name { transition: color 0.45s; }
+.pw-warn {
+  position: absolute;
+  right: 44px; top: -24px;
+  font-size: 28px;
+  padding: 6px 18px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  border: 1.5px dashed var(--rule);
+  color: var(--text-mute);
+}
+.pw-foot { margin-top: var(--space-5); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.pw-why { display: flex; gap: 16px; align-items: baseline; font-size: 31px; line-height: 1.35; }
+.pw-why:first-child { grid-column: 1 / -1; }
+.pw-why b { font-family: "Instrument Serif", var(--font-display-en); font-style: italic; font-weight: 400; font-size: 40px; color: var(--accent); }
+.pw-dump {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 28px;
+  background: var(--text); color: var(--surface);
+  border-radius: var(--r-sm);
+  font-size: 30px;
+}
+.pw-dump code { font-family: var(--font-mono); color: #ffd23f; }
+
+/* ── 领取制 claim ───────────────────────────────────────── */
+.cf-stage { position: absolute; inset: 0; }
+.cf-box {
+  position: absolute;
+  border: 2px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  transition: border-color 0.35s, box-shadow 0.35s, opacity 0.5s, transform 0.5s var(--ease-expo);
+}
+.cf-box.lit { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.cf-box.hidden0 { opacity: 0; transform: translateY(24px) scale(0.94); }
+.cf-head {
+  position: absolute; left: 24px; top: 18px;
+  font-family: var(--font-mono); font-size: 25px; letter-spacing: 0.1em; color: var(--text-mute);
+}
+.cf-chip {
+  position: absolute;
+  padding: 10px 22px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono); font-size: 33px; font-weight: 600;
+  background: var(--surface); border: 2.5px solid var(--text);
+  white-space: nowrap;
+  transition: transform 0.9s var(--ease-expo), opacity 0.4s, background 0.4s, border-color 0.4s;
+  will-change: transform;
+}
+.cf-chip.t2 { background: var(--accent); border-color: var(--accent); color: #fff8f2; }
+.cf-step {
+  position: absolute;
+  border: 2px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 34px; color: var(--text-2);
+  transition: border-color 0.35s, background 0.35s;
+}
+.cf-step.lit { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.cf-stamp {
+  position: absolute;
+  font-family: "PuHui-Black", var(--font-display-cn);
+  font-size: 64px;
+  color: var(--accent);
+  border: 6px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 4px 26px;
+  transform: rotate(-7deg);
+}
+.cf-state { position: absolute; left: 140px; top: 968px; display: flex; align-items: center; gap: 22px; }
+.cf-pill {
+  padding: 12px 30px; border-radius: var(--r-pill);
+  font-size: 34px;
+  background: var(--text); color: var(--surface);
+}
+.cf-pill.ghost { background: transparent; color: var(--text-faint); border: 2px dashed var(--rule); position: relative; }
+.cf-pill.ghost::after {
+  content: "";
+  position: absolute; left: 8px; right: 8px; top: 50%;
+  height: 5px; background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-expo);
+}
+.cf-pill.ghost.cut::after { transform: scaleX(1); }
+.cf-arrow { font-size: 40px; color: var(--accent); }
+
+/* ── 下一期 + 致谢 ──────────────────────────────────────── */
+.nx-wrap { align-items: center; justify-content: center; }
+.nx .sc-title { font-size: 84px; }
+.nx { text-align: center; transition: transform 0.7s var(--ease-expo), opacity 0.5s; }
+.nx.away { transform: translateY(-372px) scale(0.74); opacity: 0.7; }
+.nx-kicker { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.3em; color: var(--text-mute); }
+.nx-chips { display: flex; gap: 24px; margin-top: var(--space-6); }
+.nx-chip-wrap { display: inline-block; }
+.nx-chip {
+  font-size: 52px;
+  padding: 20px 48px;
+  border: 2.5px solid var(--text);
+}
+.nx-chip.hot { background: var(--accent); border-color: var(--accent); color: #fff8f2; }
+.o5-scene { position: absolute; inset: 0; padding-top: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.o5-kicker { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mute); margin-bottom: var(--space-6); justify-content: center; }
+.o5-kick-end { margin-left: var(--space-3); color: var(--accent); }
+.o5-thanks { font-size: 170px; line-height: 1; margin: 0 0 var(--space-7); display: flex; }
+.o5-thanks > span { display: inline-block; margin-right: 0.12em; }
+.o5-em { color: var(--accent); }
+.o5-credit { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.o5-credit-line { font-family: "PuHui-Medium", var(--font-display-cn); font-size: 30px; color: var(--text-mute); }
+.o5-credit-name { font-family: "PuHui-Black", var(--font-display-cn); font-size: 56px; }
+.o5-credit-url { font-size: 28px; color: var(--text-2); padding: var(--space-2) var(--space-5); background: var(--surface-3); border-radius: var(--r-sm); border: 1.5px solid var(--rule); }
+.o5-credit-thx { font-family: "PuHui-Medium", var(--font-display-cn); font-size: 26px; color: var(--text-mute); }

@@ -1,0 +1,24 @@
+/* Clip.tsx 的外壳：画布铺满舞台，上面盖一层和纸面同款的颗粒，让动画段和
+   React 场景、封面看起来是同一种「印刷品」。 */
+.clip-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.clip-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+.clip-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--surface-pattern);
+  background-size: var(--surface-pattern-size);
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}

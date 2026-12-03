@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --shell: #d8cfb8; --surface: #efe7d6; --surface-2: #f5f0e5;
+    --text: #1a1714; --mute: #6b685e; --rule: #d4ccba; --accent: #ff4a2b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--shell); font-family: "Noto Serif SC", serif; color: var(--text); display: grid; place-items: center; }
+  .stage {
+    width: 1800px; height: 980px; background: var(--surface); position: relative;
+    box-shadow: 0 2px 0 rgba(26,23,20,.08), 0 24px 60px rgba(26,23,20,.18);
+    border: 1px solid var(--rule); overflow: hidden;
+  }
+  /* 纸纹颗粒 */
+  .stage::after {
+    content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 280px 280px; mix-blend-mode: multiply; opacity: .45;
+  }
+  /* 底纹点阵 */
+  .dots {
+    position: absolute; inset: 0; opacity: .35;
+    background-image: radial-gradient(rgba(26,23,20,.16) 1.7px, transparent 1.7px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(115deg, transparent 42%, #000 78%);
+            mask-image: linear-gradient(115deg, transparent 42%, #000 78%);
+  }
+  /* 巨型期号（背景） */
+  .ghost {
+    position: absolute; right: -30px; bottom: -170px; z-index: 0;
+    font-family: "Fraunces", serif; font-style: italic; font-weight: 600;
+    font-size: 1150px; line-height: .9; color: var(--text); opacity: .055; letter-spacing: -.04em;
+    transform: rotate(-3deg);
+  }
+  /* 顶部刊头 */
+  .masthead {
+    position: absolute; top: 74px; left: 100px; right: 100px; z-index: 2;
+    display: flex; align-items: center; gap: 26px;
+  }
+  .masthead .series { font-family: "JetBrains Mono", monospace; font-size: 24px; letter-spacing: .3em; color: var(--mute); }
+  .masthead .series b { color: var(--accent); }
+  .masthead .line { flex: 1; height: 2px; background: var(--rule); position: relative; }
+  .masthead .line::before { content: ""; position: absolute; left: 0; top: -4px; width: 180px; height: 10px; background: var(--accent); }
+  .badge {
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; letter-spacing: .12em;
+    color: var(--accent); border: 5px solid var(--accent); padding: 12px 30px;
+    transform: rotate(-4deg); border-radius: 6px;
+  }
+  /* 主标题区 */
+  .hero { position: absolute; left: 100px; right: 100px; top: 288px; z-index: 2; }
+  .kicker {
+    display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .24em;
+    color: var(--text); background: var(--text); color: var(--surface); padding: 10px 26px; margin-bottom: 34px;
+  }
+  .title {
+    font-family: "Noto Serif SC", serif; font-weight: 900;
+    font-size: 168px; line-height: 1.14; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .title .accent {
+    color: var(--accent); position: relative; display: inline-block; padding: 0 .04em;
+  }
+  .title .accent::after {
+    content: ""; position: absolute; left: -6px; right: -10px; bottom: .04em; height: .16em;
+    background: var(--accent); opacity: .26; transform: skewX(-14deg); border-radius: 4px;
+  }
+  .title .tail { font-size: .52em; font-weight: 900; letter-spacing: .02em; margin-left: .3em; vertical-align: .1em; color: var(--text); }
+  .sub {
+    margin-top: 40px; font-family: "Instrument Serif", serif; font-style: italic;
+    font-size: 62px; line-height: 1.2; color: var(--mute);
+  }
+  .sub b { color: var(--text); font-style: normal; font-family: "Noto Serif SC", serif; font-weight: 700; }
+  /* 话题票根 */
+  .chips { position: absolute; left: 100px; bottom: 196px; z-index: 2; display: flex; gap: 26px; }
+  .chip {
+    position: relative; font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 36px;
+    padding: 20px 44px; border: 2.5px solid var(--text); background: rgba(255,255,255,.4);
+  }
+  .chip.hot { background: var(--accent); border-color: var(--accent); color: #fff8f2; }
+  .chip i {
+    position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--text); transform: translateY(-50%);
+  }
+  .chip i:first-child { left: -8px; } .chip i:last-child { right: -8px; }
+  .chip.hot i { border-color: var(--accent); }
+  /* 底部信息行 */
+  .footer {
+    position: absolute; left: 100px; right: 100px; bottom: 78px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "JetBrains Mono", monospace; font-size: 21px; letter-spacing: .18em; color: var(--mute);
+  }
+  .footer .src { text-align: right; }
+  /* 角落对位标 */
+  .reg { position: absolute; width: 34px; height: 34px; z-index: 2; opacity: .6; }
+  .reg::before, .reg::after { content: ""; position: absolute; background: var(--rule); }
+  .reg::before { width: 100%; height: 2px; } .reg::after { width: 2px; height: 100%; }
+  .reg.tl { top: 40px; left: 40px; } .reg.br { bottom: 40px; right: 40px; }
+  .reg.tl::before, .reg.br::before { bottom: 0; } .reg.tl::after, .reg.br::after { right: 0; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="dots"></div>
+    <div class="ghost">29</div>
+    <div class="reg tl"></div><div class="reg br"></div>
+
+    <div class="masthead">
+      <div class="series">看洛小山AI课堂学AI <b>·</b> 第五季 ②</div>
+      <div class="line"></div>
+      <div class="badge">EP.29</div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">解剖 DEEPSEEK HARNESS · 第二期</div>
+      <div class="title">工具系统与<span class="accent">审批沙箱</span><span class="tail">代码模式 · 子 Agent</span></div>
+      <div class="sub">Everything is a plugin — <b>一切皆插件的 Agent 底座</b></div>
+    </div>
+
+    <div class="chips">
+      <span class="chip hot">工具系统<i></i><i></i></span>
+      <span class="chip">审批与沙箱<i></i><i></i></span>
+      <span class="chip">代码模式<i></i><i></i></span>
+      <span class="chip">子 Agent 编排<i></i><i></i></span>
+    </div>
+
+    <div class="footer">
+      <span>洛小山 / 米羊科技 · 课程转译</span>
+      <span class="src">XUEAI.APP/SLIDES</span>
+    </div>
+  </div>
+</body>
+</html>
