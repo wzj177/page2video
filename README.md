@@ -50,6 +50,8 @@ page2video/
 
 [![LINUXDO](https://img.shields.io/badge/%E7%A4%BE%E5%8C%BA-LINUXDO-0086c9?style=for-the-badge&labelColor=555555)](https://linux.do)
 
+[<img src="assets/napi-logo.png" width="28" valign="middle">](https://napi.wanzij.cn) [![丸子中转](https://img.shields.io/badge/%E4%B8%B8%E5%AD%90%E4%B8%AD%E8%BD%AC-0.06gpt%E3%80%810.09deepseek%E3%80%810.015gpt--image%E3%80%810.13%E7%A0%B4%E7%94%B2-ff7a4d?style=for-the-badge&labelColor=555555)](https://napi.wanzij.cn)
+
 ## License
 
 MIT（见 LICENSE）。字体与引擎各自遵循其上游授权。
